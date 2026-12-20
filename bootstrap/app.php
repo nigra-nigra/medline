@@ -17,6 +17,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'patient' => \App\Http\Middleware\EnsureUserIsPatient::class,
         ]);
 
+        $middleware->trustProxies(at: '*');
+
         $middleware->redirectUsersTo(fn () => auth()->user()?->isAdmin() ? route('admin.records') : route('appointment.create'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {

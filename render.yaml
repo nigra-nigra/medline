@@ -1,0 +1,26 @@
+databases:
+  - name: medline-db
+    plan: free
+    databaseName: medline
+    user: medline
+
+services:
+  - type: web
+    name: medline
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /up
+    autoDeployTrigger: commit
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: false
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: DATABASE_URL
+        fromDatabase:
+          name: medline-db
+          property: connectionString
