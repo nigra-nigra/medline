@@ -45,10 +45,8 @@
                 type="tel"
                 required
                 autocomplete="tel"
-                inputmode="tel"
-                maxlength="18"
-                placeholder="+7 (___) ___-__-__"
-                data-phone-mask
+                x-mask="+7(999)999-99-99"
+                placeholder="+7(999)999-99-99"
             />
 
             <flux:input

@@ -55,7 +55,7 @@ trait ProfileValidationRules
      */
     protected function telRules(): array
     {
-        return ['required', 'string', 'max:30', 'regex:/^\+?[0-9]+([\s\-()][0-9]+)*$/'];
+        return ['required', 'string', 'max:30', 'regex:/^\+?[0-9](?:[\s\-()]*[0-9])*$/'];
     }
 
     /**

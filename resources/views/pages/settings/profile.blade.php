@@ -51,7 +51,7 @@ new #[Title('Профиль')] class extends Component {
             <flux:input wire:model="lastname" :label="__('Фамилия')" type="text" required autofocus autocomplete="family-name" />
             <flux:input wire:model="firstname" :label="__('Имя')" type="text" required autocomplete="given-name" />
             <flux:input wire:model="middlename" :label="__('Отчество')" type="text" required autocomplete="additional-name" />
-            <flux:input wire:model="tel" :label="__('Телефон')" type="tel" required autocomplete="tel" inputmode="tel" maxlength="18" placeholder="+7 (___) ___-__-__" data-phone-mask />
+            <flux:input wire:model="tel" :label="__('Телефон')" type="tel" required autocomplete="tel" x-mask="+7(999)999-99-99" placeholder="+7(999)999-99-99" />
             <flux:input wire:model="email" :label="__('Email')" type="email" required autocomplete="email" />
             <flux:input wire:model="login" :label="__('Логин')" type="text" required autocomplete="username" />
 
