@@ -13,16 +13,16 @@
             <flux:sidebar.nav>
                 <flux:sidebar.group :heading="__('Меню')" class="grid">
                     @if (auth()->user()->isAdmin())
-                        <flux:sidebar.item icon="clipboard-document-check" :href="route('admin.records')" :current="request()->routeIs('admin.records')" wire:navigate>
-                            {{ __('Все записи') }}
+                        <flux:sidebar.item icon="wrench-screwdriver" :href="route('admin.repairs')" :current="request()->routeIs('admin.repairs')" wire:navigate>
+                            {{ __('Все заявки') }}
                         </flux:sidebar.item>
                     @else
-                        <flux:sidebar.item icon="calendar-days" :href="route('appointment.create')" :current="request()->routeIs('appointment.create')" wire:navigate>
-                            {{ __('Записаться к врачу') }}
+                        <flux:sidebar.item icon="plus-circle" :href="route('repairs.create')" :current="request()->routeIs('repairs.create')" wire:navigate>
+                            {{ __('Подать заявку') }}
                         </flux:sidebar.item>
 
-                        <flux:sidebar.item icon="list-bullet" :href="route('appointment.index')" :current="request()->routeIs('appointment.index')" wire:navigate>
-                            {{ __('Мои записи') }}
+                        <flux:sidebar.item icon="clipboard-document-list" :href="route('repairs.index')" :current="request()->routeIs('repairs.index')" wire:navigate>
+                            {{ __('Мои заявки') }}
                         </flux:sidebar.item>
                     @endif
                 </flux:sidebar.group>

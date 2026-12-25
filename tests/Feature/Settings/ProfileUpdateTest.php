@@ -58,7 +58,7 @@ class ProfileUpdateTest extends TestCase
             ->set('email', '')
             ->set('login', '')
             ->call('updateProfileInformation')
-            ->assertHasErrors(['lastname', 'firstname', 'middlename', 'tel', 'email', 'login']);
+            ->assertHasErrors(['lastname', 'firstname', 'tel', 'email', 'login']);
     }
 
     public function test_login_must_be_unique(): void

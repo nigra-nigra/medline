@@ -22,7 +22,7 @@ new #[Title('Профиль')] class extends Component {
 
         $this->lastname = $user->lastname;
         $this->firstname = $user->firstname;
-        $this->middlename = $user->middlename;
+        $this->middlename = (string) $user->middlename;
         $this->tel = $user->tel;
         $this->email = $user->email;
         $this->login = $user->login;
@@ -50,7 +50,7 @@ new #[Title('Профиль')] class extends Component {
         <form wire:submit="updateProfileInformation" class="my-6 w-full space-y-6">
             <flux:input wire:model="lastname" :label="__('Фамилия')" type="text" required autofocus autocomplete="family-name" />
             <flux:input wire:model="firstname" :label="__('Имя')" type="text" required autocomplete="given-name" />
-            <flux:input wire:model="middlename" :label="__('Отчество')" type="text" required autocomplete="additional-name" />
+            <flux:input wire:model="middlename" :label="__('Отчество')" type="text" autocomplete="additional-name" />
             <flux:input wire:model="tel" :label="__('Телефон')" type="tel" required autocomplete="tel" x-mask="+7(999)999-99-99" placeholder="+7(999)999-99-99" />
             <flux:input wire:model="email" :label="__('Email')" type="email" required autocomplete="email" />
             <flux:input wire:model="login" :label="__('Логин')" type="text" required autocomplete="username" />

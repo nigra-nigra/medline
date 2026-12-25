@@ -22,7 +22,7 @@ class RegistrationTest extends TestCase
         $this->get(route('register'))->assertOk();
     }
 
-    public function test_new_patients_can_register(): void
+    public function test_new_employees_can_register(): void
     {
         $response = $this->post(route('register.store'), [
             'lastname' => 'Иванов',
@@ -36,14 +36,14 @@ class RegistrationTest extends TestCase
         ]);
 
         $response->assertSessionHasNoErrors()
-            ->assertRedirect(route('appointment.create', absolute: false));
+            ->assertRedirect(route('dashboard', absolute: false));
 
         $this->assertAuthenticated();
 
         $this->assertDatabaseHas('users', [
             'login' => 'patient01',
             'email' => 'patient@example.com',
-            'role' => 'patient',
+            'role' => 'user',
         ]);
     }
 
@@ -52,7 +52,7 @@ class RegistrationTest extends TestCase
         $this->post(route('register.store'), [
             'password' => 'password',
             'password_confirmation' => 'password',
-        ])->assertSessionHasErrors(['lastname', 'firstname', 'middlename', 'tel', 'email', 'login']);
+        ])->assertSessionHasErrors(['lastname', 'firstname', 'tel', 'email', 'login']);
 
         $this->assertGuest();
     }

@@ -17,7 +17,7 @@ class AuthenticationTest extends TestCase
 
     public function test_guests_are_redirected_to_login(): void
     {
-        $this->get(route('appointment.create'))->assertRedirect(route('login'));
+        $this->get(route('repairs.create'))->assertRedirect(route('login'));
     }
 
     public function test_users_can_authenticate_using_login_field(): void
@@ -30,7 +30,7 @@ class AuthenticationTest extends TestCase
         ]);
 
         $response->assertSessionHasNoErrors()
-            ->assertRedirect(route('appointment.create', absolute: false));
+            ->assertRedirect(route('repairs.create', absolute: false));
 
         $this->assertAuthenticatedAs($user);
     }
@@ -45,7 +45,7 @@ class AuthenticationTest extends TestCase
         ]);
 
         $response->assertSessionHasNoErrors()
-            ->assertRedirect(route('admin.records', absolute: false));
+            ->assertRedirect(route('admin.repairs', absolute: false));
 
         $this->assertAuthenticatedAs($admin);
     }
