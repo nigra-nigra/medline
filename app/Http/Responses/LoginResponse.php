@@ -13,8 +13,8 @@ class LoginResponse implements LoginResponseContract
         }
 
         $home = auth()->user()?->isAdmin()
-            ? route('admin.records')
-            : route('appointment.create');
+            ? route('admin.repairs')
+            : route('repairs.create');
 
         return redirect()->intended($home);
     }

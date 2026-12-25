@@ -27,12 +27,12 @@ class UserFactory extends Factory
         return [
             'lastname' => fake()->lastName(),
             'firstname' => fake()->firstName(),
-            'middlename' => fake()->middleName(),
-            'tel' => fake()->phoneNumber(),
+            'middlename' => null,
+            'tel' => fake()->numerify('+79#########'),
             'email' => fake()->unique()->safeEmail(),
             'login' => fake()->unique()->userName(),
             'password' => static::$password ??= Hash::make('password'),
-            'role' => 'patient',
+            'role' => 'user',
             'remember_token' => Str::random(10),
         ];
     }

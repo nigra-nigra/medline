@@ -6,7 +6,6 @@ use App\Models\Status;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -17,19 +16,18 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        foreach (Status::ALL as $name) {
-            Status::create(['name' => $name]);
+        foreach (Status::TITLES as $title) {
+            Status::firstOrCreate(['title' => $title]);
         }
 
-        User::create([
-            'lastname' => 'Администратор',
-            'firstname' => 'Клиники',
-            'middlename' => 'MedLine',
+        User::firstOrNew(['login' => 'administrator'])->forceFill([
+            'lastname' => 'Главный',
+            'firstname' => 'Механик',
+            'middlename' => 'SteelLine',
             'tel' => '+7 (000) 000-00-00',
-            'email' => 'admin@medline.local',
-            'login' => 'administrator',
-            'password' => Hash::make('administrator'),
+            'email' => 'admin@steelline.local',
+            'password' => 'administrator',
             'role' => 'admin',
-        ]);
+        ])->save();
     }
 }

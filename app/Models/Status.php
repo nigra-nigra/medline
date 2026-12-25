@@ -2,40 +2,19 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-/**
- * @property int $id
- * @property string $name
- */
+#[Fillable(['title'])]
 class Status extends Model
 {
+    public const TITLES = ['новая', 'в работе', 'выполнена', 'отклонена'];
     public const NEW = 'новая';
+    public const REJECTED = 'отклонена';
 
-    public const CONFIRMED = 'подтверждена';
-
-    public const COMPLETED = 'приём состоялся';
-
-    public const CANCELLED = 'отменена';
-
-    /**
-     * @var list<string>
-     */
-    public const ALL = [
-        self::NEW,
-        self::CONFIRMED,
-        self::COMPLETED,
-        self::CANCELLED,
-    ];
-
-    protected $fillable = ['name'];
-
-    /**
-     * Get the orders with this status.
-     */
-    public function orders(): HasMany
+    public function repairs(): HasMany
     {
-        return $this->hasMany(Order::class);
+        return $this->hasMany(Repair::class);
     }
 }

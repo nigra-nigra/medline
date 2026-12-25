@@ -14,12 +14,12 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             'admin' => \App\Http\Middleware\EnsureUserIsAdmin::class,
-            'patient' => \App\Http\Middleware\EnsureUserIsPatient::class,
+            'employee' => \App\Http\Middleware\EnsureUserIsPatient::class,
         ]);
 
         $middleware->trustProxies(at: '*');
 
-        $middleware->redirectUsersTo(fn () => auth()->user()?->isAdmin() ? route('admin.records') : route('appointment.create'));
+        $middleware->redirectUsersTo(fn () => auth()->user()?->isAdmin() ? route('admin.repairs') : route('repairs.create'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

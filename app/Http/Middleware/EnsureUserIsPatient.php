@@ -16,7 +16,7 @@ class EnsureUserIsPatient
     public function handle(Request $request, Closure $next): Response
     {
         if ($request->user()?->isAdmin()) {
-            return redirect()->route('admin.records');
+            abort(403, 'Доступ запрещён');
         }
 
         return $next($request);

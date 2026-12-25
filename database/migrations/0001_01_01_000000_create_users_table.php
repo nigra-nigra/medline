@@ -15,12 +15,13 @@ return new class extends Migration
             $table->id();
             $table->string('lastname');
             $table->string('firstname');
-            $table->string('middlename');
-            $table->string('tel');
+            $table->string('middlename')->nullable();
+            $table->string('tel', 20);
+            $table->timestamp('email_verified_at')->nullable();
             $table->string('email')->unique();
             $table->string('login')->unique();
             $table->string('password');
-            $table->string('role')->default('patient');
+            $table->string('role')->default('user');
             $table->rememberToken();
             $table->timestamps();
         });

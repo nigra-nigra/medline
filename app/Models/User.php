@@ -25,7 +25,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['lastname', 'firstname', 'middlename', 'tel', 'email', 'login', 'password', 'role'])]
+#[Fillable(['lastname', 'firstname', 'middlename', 'tel', 'email', 'login', 'password'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -47,9 +47,9 @@ class User extends Authenticatable
     /**
      * Get the user's orders.
      */
-    public function orders(): HasMany
+    public function repairs(): HasMany
     {
-        return $this->hasMany(Order::class);
+        return $this->hasMany(Repair::class);
     }
 
     /**
